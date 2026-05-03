@@ -21,11 +21,11 @@ class ProfileHeader extends StatelessWidget {
         ),
         const SizedBox(height: 10),
         const Text(
-          "Dr. John Doe",
+          "Dr. Elena Rodriguez",
           style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
         ),
         const Text(
-          "Dentist",
+          "Patient ID: #CS-88291",
           style: TextStyle(color:AppColors.primaryDark),
         ),
       ],

@@ -1,28 +1,30 @@
 import 'package:flutter/material.dart';
 
 class ProfileStats extends StatelessWidget {
+  // The teal color from the image is roughly Color(0xFF00695C)
   final Color primary;
 
   const ProfileStats({
     super.key,
-    required this.primary,
+    this.primary = const Color(0xFF00695C),
   });
 
   Widget statItem(String value, String title) {
     return Container(
-      padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 20),
+      width: 110, // Fixed width helps match the square-ish look in the image
+      padding: const EdgeInsets.symmetric(vertical: 24),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
+            color: Colors.black.withOpacity(0.03),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
           ),
         ],
         border: Border.all(
-          color: Colors.grey.shade100,
+          color: const Color(0xFFF0F0F0), // Very light border as seen in the image
           width: 1,
         ),
       ),
@@ -32,19 +34,19 @@ class ProfileStats extends StatelessWidget {
           Text(
             value,
             style: TextStyle(
-              fontSize: 28,
-              fontWeight: FontWeight.bold,
-              color: primary, // Using your primary color (teal)
+              fontSize: 32, // Slightly larger to match visual prominence
+              fontWeight: FontWeight.w800, // Extra bold for the numbers
+              color: primary,
             ),
           ),
-          const SizedBox(height: 6),
+          const SizedBox(height: 4),
           Text(
             title.toUpperCase(),
             style: const TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
-              color: Colors.grey,
-              letterSpacing: 0.5,
+              fontSize: 13,
+              fontWeight: FontWeight.w700, // Bold weight for labels
+              color: Color(0xFF757575), // Medium grey text
+              letterSpacing: 1.2, // Increased spacing for that clean UI look
             ),
           ),
         ],
@@ -54,13 +56,17 @@ class ProfileStats extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-      children: [
-        statItem("12", "Visits"),
-        statItem("4", "Active"),
-        statItem("A+", "Blood"),
-      ],
+    return Container(
+      padding: const EdgeInsets.all(20),
+      color: const Color(0xFFF8F9FA), // Light background to make the cards pop
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        children: [
+          statItem("12", "Visits"),
+          statItem("4", "Active"),
+          statItem("A+", "Blood"),
+        ],
+      ),
     );
   }
 }
